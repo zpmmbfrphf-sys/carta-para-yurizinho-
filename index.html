@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f3ef">
+<title>Para o Yurizinho ♡</title>
+<style>
+:root{--bg:#f8f3ef;--paper:#fffdfb;--rose:#d7b6b2;--rose2:#ead8d3;--ink:#72585a;--wine:#9a6d73}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at top,#fffaf7 0,#f8f3ef 62%,#f1e8e3 100%);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.screen{width:min(100%,560px);min-height:min(720px,90vh);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 20px}
+h1{font-size:clamp(30px,7vw,43px);font-weight:400;letter-spacing:.01em;color:#87666a;margin:0 0 34px}
+.envelope-button{position:relative;width:min(310px,82vw);height:205px;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 13px 18px #79575a1c);transition:transform .25s}
+.envelope-button:hover{transform:translateY(-3px)}
+.back{position:absolute;inset:0;background:#e7d1cc;border-radius:7px}
+.letter-peek{position:absolute;left:9%;top:9%;width:82%;height:78%;background:#fffdfa;border:1px solid #eee4df;display:grid;place-items:center;color:#a17c80;font-size:17px;transition:transform .8s;z-index:1}
+.front{position:absolute;inset:0;background:#e2c6c1;clip-path:polygon(0 100%,0 0,50% 59%,100% 0,100% 100%);z-index:3;border-radius:0 0 7px 7px}
+.flap{position:absolute;inset:0;background:#d2aaa8;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .65s;z-index:4}
+.seal{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);z-index:5;width:43px;height:43px;border-radius:50%;background:#b98287;color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 2px 8px #76565a22;transition:opacity .2s}
+.envelope-button.open .flap{transform:rotateX(180deg);z-index:0}
+.envelope-button.open .letter-peek{transform:translateY(-86px);transition-delay:.2s}
+.envelope-button.open .seal{opacity:0}
+.hint{font:13px Arial,sans-serif;color:#a18c8b;margin-top:22px;letter-spacing:.03em}
+#message-screen{display:none;animation:appear .85s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.paper{width:min(100%,430px);min-height:300px;background:var(--paper);border:1px solid #eee4df;box-shadow:0 16px 45px #76565a12;border-radius:5px;padding:42px 25px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.paper:before,.paper:after{content:"";position:absolute;left:20px;right:20px;height:1px;background:#f0e7e2}
+.paper:before{top:18px}.paper:after{bottom:18px}
+.paper h2{font-weight:400;font-size:clamp(27px,6vw,36px);color:#987176;margin:0 0 36px}
+.message{font-size:clamp(25px,6vw,34px);line-height:1.5;color:#826368;margin:0}
+.tiny-heart{color:#c99b9d;font-size:19px;margin-top:28px}
+@media(max-height:650px){.screen{min-height:90vh}.paper{min-height:260px}}
+</style>
+</head>
+<body>
+<main>
+  <section class="screen" id="envelope-screen">
+    <h1>Para o Yurizinho</h1>
+    <button class="envelope-button" id="envelope" aria-label="Abrir o envelope">
+      <span class="back"></span>
+      <span class="letter-peek">♡</span>
+      <span class="front"></span>
+      <span class="flap"></span>
+      <span class="seal">♡</span>
+    </button>
+    <div class="hint">toque no envelope para abrir</div>
+  </section>
+  <section class="screen" id="message-screen">
+    <div class="paper">
+      <h2>Para o Yurizinho</h2>
+      <p class="message">te adoroooo feioso! 🫶🏽</p>
+      <div class="tiny-heart">♡</div>
+    </div>
+  </section>
+</main>
+<script>
+const envelope=document.getElementById('envelope');
+envelope.addEventListener('click',()=>{
+  envelope.classList.add('open');
+  setTimeout(()=>{
+    document.getElementById('envelope-screen').style.display='none';
+    document.getElementById('message-screen').style.display='flex';
+  },850);
+});
+</script>
+</body>
+</html>
